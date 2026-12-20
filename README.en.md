@@ -46,6 +46,14 @@ Most clipping tools are paid, cloud-only SaaS products that force you to upload 
 
 ![Viral Cutter Classic — Modular Architecture and 7-Stage Pipeline](docs/assets/showcase/en/architecture-en.png)
 
+### 🗺️ Interactive Architecture Diagram (Archify)
+
+> Explore every engine module live in your browser (zoom & pan, search, clickable *Semantic Passport* on every node, light/dark theme, and `.svg` / `.excalidraw` export):
+>
+> [![Explore Interactive Architecture](https://img.shields.io/badge/🗺️_Explore_Interactive_Architecture-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+
+[![Viral Cutter Classic Interactive Architecture (Archify)](docs/interactive/architecture.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+
 **Core architectural rule:** the UI (`interface.py`) makes zero business decisions. Every stage lives in its own isolated Python module orchestrated by `pipeline.py` with persistent state in `checkpoint.py`:
 
 1. **Import or download** the source video (`download_video.py`).

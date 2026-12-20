@@ -46,6 +46,14 @@
 
 ![Viral Cutter Classic — 模块化架构与 7 阶段处理管线](docs/assets/showcase/zh/architecture-zh.png)
 
+### 🗺️ 交互式系统架构图（Archify）
+
+> 点击下方按钮在浏览器中在线探索每个核心模块（自由缩放、节点搜索、点击查看详情卡片、亮暗切换及 `.svg` / `.excalidraw` 导出）：
+>
+> [![体验交互式架构图](https://img.shields.io/badge/🗺️_体验交互式架构图-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+
+[![Viral Cutter Classic 交互式架构图 (Archify)](docs/interactive/architecture.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+
 **核心架构原则：** 前端界面（`interface.py`）不做任何业务逻辑决策。所有处理环节均封装在各自独立的 Python 模块中，由 `pipeline.py` 统一编排并由 `checkpoint.py` 写入状态：
 
 1. **导入或下载**源视频（`download_video.py`）。

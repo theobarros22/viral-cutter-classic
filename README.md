@@ -46,6 +46,14 @@ A maioria das ferramentas de corte viral é SaaS pago na nuvem que exige o uploa
 
 ![Viral Cutter Classic — Arquitetura Modular e Fluxo em 7 Etapas](docs/assets/showcase/pt/architecture-pt.png)
 
+### 🗺️ Diagrama Interativo da Arquitetura (Archify)
+
+> Explore cada módulo do motor ao vivo no navegador (zoom, busca, *Semantic Passport* clicável em cada nó, tema claro/escuro e exportação `.svg` / `.excalidraw`):
+>
+> [![Explorar Arquitetura Interativa](https://img.shields.io/badge/🗺️_Explorar_Arquitetura_Interativa-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+
+[![Arquitetura Interativa do Viral Cutter Classic (Archify)](docs/interactive/architecture.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+
 **Regra de ouro da arquitetura:** a interface (`interface.py`) não decide nada. Todo comportamento vive no módulo isolado da sua etapa, orquestrado por `pipeline.py` com estado persistente em `checkpoint.py`:
 
 1. **Importar ou baixar** o vídeo de origem (`download_video.py`).
