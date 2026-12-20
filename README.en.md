@@ -1,10 +1,10 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="docs/assets/branding/viral-cutter-logo.png" alt="Viral Cutter Classic — Official Logo" width="180" />
+<img src="docs/assets/branding/viral-cutter-logo.png" alt="Viral Cutter Classic â€” Official Logo" width="180" />
 
 # Viral Cutter Classic
 
-[🇧🇷 Português](README.md) · **🇺🇸 English** · [🇨🇳 简体中文](README.zh-CN.md)
+[ðŸ‡§ðŸ‡· PortuguÃªs](README.md) Â· **ðŸ‡ºðŸ‡¸ English** Â· [ðŸ‡¨ðŸ‡³ ç®€ä½“ä¸­æ–‡](README.zh-CN.md)
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
@@ -13,21 +13,25 @@
 
 </div>
 
-![Viral Cutter Classic — Long Videos to 9:16 Clips. Locally.](docs/assets/showcase/en/hero-en.jpg)
+![Viral Cutter Classic â€” Long Videos to 9:16 Clips. Locally.](docs/assets/showcase/en/hero-en.jpg)
+
+### ðŸŽ¬ Animated Project Tour
+
+![Animated Tour â€” Viral Cutter Classic](docs/assets/showcase/viral-cutter-presentation.gif)
 
 ---
 
-**Turn long videos, podcasts, and interviews into vertical 9:16 clips for Shorts, Reels, and TikTok — entirely on your own computer.**
+**Turn long videos, podcasts, and interviews into vertical 9:16 clips for Shorts, Reels, and TikTok â€” entirely on your own computer.**
 
 Most clipping tools are paid, cloud-only SaaS products that force you to upload raw footage to third-party servers. **Viral Cutter Classic** runs locally: your video never leaves your machine, Whisper transcription runs on your own hardware, and export leverages your **NVIDIA GPU (NVENC)** with a safe CPU fallback.
 
-> 📚 Additional docs (PT): [LEIA-ME.md](LEIA-ME.md) · [Developer Guide](PARA-DESENVOLVEDORES.md) · [Viralume Studio](studio/README.md) · [FFprobe Test Report](test_report.md) · [Presentation Kit](docs/presentation/)
+> ðŸ“š Additional docs (PT): [LEIA-ME.md](LEIA-ME.md) Â· [Developer Guide](PARA-DESENVOLVEDORES.md) Â· [Viralume Studio](studio/README.md) Â· [FFprobe Test Report](test_report.md) Â· [Presentation Kit](docs/presentation/)
 
 ---
 
 ## How the engine transforms your video
 
-![Viral Cutter Classic — How the Engine Transforms Your Video](docs/assets/showcase/en/features-en.png)
+![Viral Cutter Classic â€” How the Engine Transforms Your Video](docs/assets/showcase/en/features-en.png)
 
 | Capability | Technical details | Module |
 |---|---|---|
@@ -44,15 +48,15 @@ Most clipping tools are paid, cloud-only SaaS products that force you to upload 
 
 ## Modular architecture & 7-stage pipeline
 
-![Viral Cutter Classic — Modular Architecture and 7-Stage Pipeline](docs/assets/showcase/en/architecture-en.png)
+![Viral Cutter Classic â€” Modular Architecture and 7-Stage Pipeline](docs/assets/showcase/en/architecture-en.png)
 
-### 🗺️ Interactive Architecture Diagram (Archify)
+### ðŸ—ºï¸ Interactive Architecture Diagram (Archify)
 
 > Explore every engine module live in your browser (zoom & pan, search, clickable *Semantic Passport* on every node, light/dark theme, and `.svg` / `.excalidraw` export):
 >
-> [![Explore Interactive Architecture](https://img.shields.io/badge/🗺️_Explore_Interactive_Architecture-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+> [![Explore Interactive Architecture](https://img.shields.io/badge/ðŸ—ºï¸_Explore_Interactive_Architecture-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
 
-[![Viral Cutter Classic Interactive Architecture (Archify)](docs/interactive/architecture.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+[![Viral Cutter Classic Interactive Architecture (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
 
 **Core architectural rule:** the UI (`interface.py`) makes zero business decisions. Every stage lives in its own isolated Python module orchestrated by `pipeline.py` with persistent state in `checkpoint.py`:
 
@@ -68,18 +72,18 @@ Most clipping tools are paid, cloud-only SaaS products that force you to upload 
 
 ## Battle-tested engineering & verification
 
-![Viral Cutter Classic — Battle-Tested Engineering and Verification](docs/assets/showcase/en/tests-en.png)
+![Viral Cutter Classic â€” Battle-Tested Engineering and Verification](docs/assets/showcase/en/tests-en.png)
 
 - **171 automated pytest cases** across **18 test suites**, executed automatically on Windows CI for every push and Pull Request to `main` and `develop`.
-- **17 / 17 FFprobe validation scenarios PASS** (0 critical failures — see [test_report.md](test_report.md)): covers silent B-roll, missing required audio, empty/corrupt files, timeouts, `libx264` fallback, preserving originals if viral effects fail, and non-blocking batch isolation.
-- **Proven geometric safety:** a 9:16 crop on a 16:9 frame covers only 31.7% of the width — dynamic face-reanchored tracking (`_ajustar_segmentos_pelos_frames`) ensures no clip is ever exported with the main speaker cut off.
+- **17 / 17 FFprobe validation scenarios PASS** (0 critical failures â€” see [test_report.md](test_report.md)): covers silent B-roll, missing required audio, empty/corrupt files, timeouts, `libx264` fallback, preserving originals if viral effects fail, and non-blocking batch isolation.
+- **Proven geometric safety:** a 9:16 crop on a 16:9 frame covers only 31.7% of the width â€” dynamic face-reanchored tracking (`_ajustar_segmentos_pelos_frames`) ensures no clip is ever exported with the main speaker cut off.
 
 ---
 
 ## Requirements, install & run
 
 ### Requirements
-- **Windows 10 or later** (64-bit) — Linux/macOS contributions welcome.
+- **Windows 10 or later** (64-bit) â€” Linux/macOS contributions welcome.
 - **Python 3.11**.
 - **FFmpeg and FFprobe** on `PATH`.
 - *Optional:* NVIDIA GPU for NVENC acceleration.
@@ -111,7 +115,7 @@ python interface.py
 | `analise.py`, `cortes.py`, `smart_cut.py` | Local Whisper transcription, content analysis, and smart cutting. |
 | `rostos.py`, `tracking.py`, `enquadramento.py`, `reframe.py` | MediaPipe face detection, tracking, and safe 9:16 framing engine. |
 | `legendas.py`, `musica.py`, `ffmpeg_utils.py`, `exportar_premiere.py` | ASS/SRT captions, audio, FFmpeg/NVENC encoding, and Premiere export. |
-| `studio/` | **Viralume Studio** — vertical editor with B-roll, `.cube` LUTs, SFX, and Quick Cut. |
+| `studio/` | **Viralume Studio** â€” vertical editor with B-roll, `.cube` LUTs, SFX, and Quick Cut. |
 | `tests/` | 18 test modules with 171 automated tests (including FFprobe matrix & safe framing). |
 | `docs/` | Documentation, checkpoints, presentation deck, and visual showcase assets (`docs/assets/`). |
 
@@ -120,6 +124,6 @@ python interface.py
 ## Contributing, author & license
 
 - Contributions welcome via issues and Pull Requests against `develop` (framing changes must update `tests/test_enquadramento_seguro.py`). See [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Current release:** `v2.3.2` · Sibling project: [fast-clipper](https://github.com/theobarros22/fast-clipper)
-- **Author:** Theo Barros — [github.com/theobarros22](https://github.com/theobarros22) · [vollare.ia.br](https://vollare.ia.br)
+- **Current release:** `v2.3.2` Â· Sibling project: [fast-clipper](https://github.com/theobarros22/fast-clipper)
+- **Author:** Theo Barros â€” [github.com/theobarros22](https://github.com/theobarros22) Â· [vollare.ia.br](https://vollare.ia.br)
 - **License:** **GNU Affero General Public License v3.0 (AGPL-3.0)** ([`LICENSE`](LICENSE)).
