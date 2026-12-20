@@ -1,129 +1,83 @@
+<div align="center">
+
+<img src="docs/assets/branding/viral-cutter-logo.png" alt="Viral Cutter Classic — Logo Oficial" width="180" />
+
 # Viral Cutter Classic
+
+**🇧🇷 Português** · [🇺🇸 English](README.en.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-lightgrey.svg)
+![Release: 2.3.2](https://img.shields.io/badge/release-v2.3.2-ff3b5c.svg)
 
-**Turn long videos, podcasts and interviews into vertical 9:16 clips for Shorts, Reels and TikTok, entirely on your own computer.**
+</div>
 
-Most clipping tools are paid, cloud-only SaaS products that upload your footage to someone else's servers. Viral Cutter Classic runs locally: your video never leaves your machine, transcription runs on your own hardware, and it uses your NVIDIA GPU when available. It is built and documented in Portuguese first, for Brazilian and Portuguese-speaking creators who are poorly served by English-only tools.
-
-> 🇧🇷 Documentação em português: veja [Português](#português) abaixo, o [LEIA-ME](LEIA-ME.md) e o guia [PARA-DESENVOLVEDORES](PARA-DESENVOLVEDORES.md).
-
-## What it does
-
-- Imports local videos and downloads authorized YouTube videos (`yt-dlp`).
-- Transcribes audio locally with Whisper / faster-whisper.
-- Detects and separates speakers, including two people sharing the same frame (MediaPipe face detection + tracking).
-- Analyzes the content to find the strongest moments (optionally with the Claude API).
-- Renders vertical 1080×1920 clips.
-- **Safe framing invariant:** a clip is never marked done with the main subject out of frame or touching the edge without a safety margin. When no safe crop exists, the clip is flagged for review instead of exported badly.
-- Highlights a solo speaker and switches to split-screen when two people are talking.
-- Exports captions and Adobe Premiere-compatible files.
-- Uses FFmpeg with NVENC hardware encoding when available, with a safe CPU fallback.
-- Validates every exported file with `ffprobe`.
-- Checkpoints transcription, analysis, speakers, cuts and progress so a job can resume after a crash or interruption.
-
-## Pipeline
-
-1. Import or download the video.
-2. Detect participants.
-3. Choose priority speakers.
-4. Transcribe and analyze the content.
-5. Generate the cuts.
-6. Apply framing, captions and export.
-7. Validate and review the results.
-
-## Requirements
-
-- Windows 10 or later (64-bit). Linux/macOS support is a welcome contribution.
-- Python 3.11.
-- FFmpeg and FFprobe on `PATH`.
-- Optional: NVIDIA GPU for NVENC acceleration.
-- Optional: `ANTHROPIC_API_KEY` for Claude-assisted moment selection.
-
-## Install and run
-
-```powershell
-python -m venv venv311
-.\venv311\Scripts\Activate.ps1
-pip install -r requirements-lock.txt
-python interface.py
-```
-
-## Tests
-
-```powershell
-python -m unittest discover -s tests
-```
-
-CI runs the suite on Windows for every push and pull request to `main` and `develop`.
-
-## Contributing
-
-Contributions are welcome: bug reports, testing with authorized media, cross-platform support, translations and pull requests.
-
-1. Open an issue describing the problem or proposal.
-2. Branch off `develop`.
-3. Keep the change small, documented and tested.
-4. Run the test suite.
-5. Open a pull request against `develop`.
-
-Changes to framing logic must add or update tests (`tests/test_enquadramento_seguro.py`). Never commit private videos, API keys, personal paths or client data. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Project status
-
-Actively developed. Current release: **2.3.2**. Sibling project: [fast-clipper](https://github.com/theobarros22/fast-clipper), a live-stream clipping platform built on this engine.
-
-## License
-
-Copyright (C) 2026 Theo Barros.
-
-Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICENSE)). You may use, study, modify and redistribute it, including commercially, as long as modified versions, including those offered as a network service, are also released under the AGPL-3.0.
-
-## Author
-
-Theo Barros: [github.com/theobarros22](https://github.com/theobarros22) · [vollare.ia.br](https://vollare.ia.br)
+![Viral Cutter Classic — De Podcasts Longos a Clipes 9:16 Locais](docs/assets/showcase/pt/hero-pt.png)
 
 ---
 
-## Português
+**Viral Cutter Classic** transforma vídeos longos, podcasts e entrevistas em clipes verticais **9:16** prontos para Shorts, Reels e TikTok — **100% rodando no seu próprio computador**.
 
-Aplicativo local para transformar vídeos longos, podcasts e entrevistas em clipes verticais 9:16 para Shorts, Reels e TikTok.
+A maioria das ferramentas de corte viral é SaaS pago na nuvem que exige o upload dos seus vídeos brutos para servidores de terceiros. O **Viral Cutter Classic** roda localmente: seu vídeo nunca sai da sua máquina, a transcrição Whisper roda no seu hardware e a exportação aproveita sua **GPU NVIDIA (NVENC)** com fallback seguro em CPU.
 
-### O que ele faz
+> 📚 Documentação complementar: [LEIA-ME.md](LEIA-ME.md) · [Guia para Desenvolvedores](PARA-DESENVOLVEDORES.md) · [Viralume Studio](studio/README.md) · [Relatório de Testes FFprobe](test_report.md) · [Pacote de Apresentação](docs/presentation/)
 
-- Importa vídeos locais e baixa vídeos autorizados do YouTube.
-- Transcreve o áudio localmente com Whisper.
-- Detecta e separa participantes, inclusive quando duas pessoas aparecem no mesmo quadro.
-- Analisa o conteúdo e identifica possíveis momentos relevantes.
-- Gera cortes verticais em 1080x1920.
-- Centraliza rostos e preserva as pessoas sem cortes perigosos.
-- Destaca quem fala sozinho e divide a tela quando há conversa entre participantes.
-- Mantém o vídeo horizontal inteiro dentro do 9:16 quando o recorte não é seguro.
-- Exporta legendas e arquivos compatíveis com Premiere.
-- Usa FFmpeg/NVENC quando disponível e mantém fallback seguro por CPU.
-- Valida os arquivos exportados.
-- Salva transcrição, análise, participantes, cortes, progresso e erros para retomar o trabalho após interrupções.
+---
 
-### Fluxo de produção
+## Como o motor transforma seu vídeo
 
-1. Importar ou baixar o vídeo.
-2. Detectar participantes.
-3. Escolher pessoas prioritárias.
-4. Transcrever e analisar o conteúdo.
-5. Gerar os cortes.
-6. Aplicar enquadramento, legendas e exportação.
-7. Validar e revisar os resultados.
+![Viral Cutter Classic — Como o Motor Transforma Seu Vídeo](docs/assets/showcase/pt/features-pt.png)
+
+| Capacidade | Detalhes técnicos | Módulo |
+|---|---|---|
+| **Ingestão Local & YouTube** | Importa vídeos locais e baixa vídeos autorizados do YouTube via `yt-dlp`. | `download_video.py` |
+| **Transcrição & Análise IA** | Transcreve localmente com Whisper / faster-whisper e identifica os momentos mais fortes (com suporte opcional à API do Claude). | `analise.py` |
+| **Detecção de Participantes** | Detecção facial MediaPipe + tracking contínuo separa quem fala sozinho e quem conversa no mesmo quadro. | `rostos.py`, `tracking.py` |
+| **Invariante de Enquadramento Seguro** | **Nunca exporta uma pessoa cortada:** 1º crop dinâmico 9:16 seguindo o rosto (média exponencial EMA + limite de velocidade no filtro `crop` do FFmpeg), 2º tela dividida para 2 falantes, 3º quadro aberto seguro. | `enquadramento.py`, `reframe.py` |
+| **Checkpoints & Retomada** | Persiste transcrição, análise, participantes, cortes, progresso e erros em disco para retomar após qualquer interrupção. | `checkpoint.py`, `pipeline.py` |
+| **Legendas & Adobe Premiere** | Gera legendas ASS/SRT sincronizadas e exporta arquivos compatíveis com Adobe Premiere Pro. | `legendas.py`, `exportar_premiere.py` |
+| **NVENC GPU + Validação FFprobe** | Codificação acelerada por hardware NVIDIA NVENC com fallback seguro em `libx264` e validação obrigatória de cada MP4 via `ffprobe`. | `ffmpeg_utils.py` |
+| **Viralume Studio Embutido** | Editor vertical dedicado com inserts de B-roll, suporte a LUT `.cube`, presets editoriais, SFX e corte rápido sem recodificar (`-c copy`). | `studio/` |
+
+---
+
+## Arquitetura modular & fluxo em 7 etapas
+
+![Viral Cutter Classic — Arquitetura Modular e Fluxo em 7 Etapas](docs/assets/showcase/pt/architecture-pt.png)
+
+**Regra de ouro da arquitetura:** a interface (`interface.py`) não decide nada. Todo comportamento vive no módulo isolado da sua etapa, orquestrado por `pipeline.py` com estado persistente em `checkpoint.py`:
+
+1. **Importar ou baixar** o vídeo de origem (`download_video.py`).
+2. **Detectar participantes** e identificar rostos distintos (`rostos.py`).
+3. **Escolher pessoas prioritárias** na interface (`interface.py`).
+4. **Transcrever e analisar** o conteúdo com Whisper / IA (`analise.py`).
+5. **Gerar os cortes** removendo silêncios e ajustando o gancho (`cortes.py`).
+6. **Aplicar enquadramento seguro 9:16, legendas e exportação NVENC/Premiere** (`enquadramento.py`, `legendas.py`, `ffmpeg_utils.py`, `exportar_premiere.py`).
+7. **Validar via FFprobe** e revisar os resultados (`test_report.md`).
+
+---
+
+## Engenharia validada por testes automatizados
+
+![Viral Cutter Classic — Engenharia Validada por Testes Automatizados](docs/assets/showcase/pt/tests-pt.png)
+
+- **171 casos de teste automatizados** distribuídos em **18 arquivos de teste** (`pytest`), executados em CI no Windows a cada push e Pull Request para `main` e `develop`.
+- **17 / 17 cenários de validação FFprobe aprovados** (0 falhas críticas — veja [test_report.md](test_report.md)): cobre MP4 sem áudio, arquivo vazio/corrompido, timeout, fallback `libx264`, preservação do clipe original quando efeito viral falha e cancelamento antes do retry.
+- **Invariante geométrica comprovada:** em 9:16 sobre fonte 16:9, apenas 31,7% da largura cabe no quadro — o rastreamento dinâmico reancorado nos rostos reais (`_ajustar_segmentos_pelos_frames`) garante que nenhum clipe saia com o participante principal cortado.
+
+---
+
+## Requisitos, instalação e execução
 
 ### Requisitos
+- **Windows 10 ou superior** (64-bit) — contribuições para Linux/macOS são bem-vindas.
+- **Python 3.11**.
+- **FFmpeg e FFprobe** no `PATH`.
+- *Opcional:* GPU NVIDIA para aceleração NVENC.
+- *Opcional:* `ANTHROPIC_API_KEY` para seleção de momentos assistida pelo Claude.
 
-- Windows 10 ou superior.
-- Python 3.11.
-- FFmpeg e FFprobe.
-- GPU NVIDIA opcional para aceleração NVENC.
-
-### Instalação e execução
+### Instalação rápida
 
 ```powershell
 python -m venv venv311
@@ -132,40 +86,45 @@ pip install -r requirements-lock.txt
 python interface.py
 ```
 
-### Testes
+Ou use os atalhos prontos no Windows: `PREPARAR_AMBIENTE.bat` e `iniciar.bat`.
+
+### Rodar a suíte completa de testes
 
 ```powershell
-.\venv311\Scripts\python.exe -m unittest discover -s tests
+.\venv311\Scripts\python.exe -m pytest tests -q
 ```
 
-### Como contribuir
+> ⚠️ Use sempre `pytest` (veja [PARA-DESENVOLVEDORES.md](PARA-DESENVOLVEDORES.md)): rodar `unittest discover` ignora testes baseados em fixtures pytest.
 
-1. Faça um fork do projeto.
-2. Crie uma branch para sua alteração.
-3. Rode a suíte de testes.
-4. Documente o problema e a solução.
+---
+
+## Organização do repositório
+
+| Caminho | Papel |
+|---|---|
+| `app_desktop.py`, `interface.py`, `gui_app.py` | Aplicativo desktop local e interface Gradio. |
+| `pipeline.py`, `CoreEngine.py`, `checkpoint.py` | Orquestração das 7 etapas, motor central e retomada por estado. |
+| `analise.py`, `cortes.py`, `smart_cut.py` | Transcrição Whisper, análise de conteúdo e corte inteligente. |
+| `rostos.py`, `tracking.py`, `enquadramento.py`, `reframe.py` | Detecção facial MediaPipe, rastreamento e enquadramento seguro 9:16. |
+| `legendas.py`, `musica.py`, `ffmpeg_utils.py`, `exportar_premiere.py` | Legendas ASS/SRT, áudio, render FFmpeg/NVENC e exportação Premiere. |
+| `studio/` | **Viralume Studio** — editor vertical com B-roll, LUT `.cube`, SFX e Quick Cut. |
+| `tests/` | 18 suítes com 171 testes automatizados (incluindo matriz FFprobe e enquadramento seguro). |
+| `docs/` | Documentação, checkpoints, apresentações e assets visuais (`docs/assets/`). |
+
+---
+
+## Como contribuir
+
+1. Abra uma issue descrevendo o problema ou proposta.
+2. Crie uma branch a partir de `develop`.
+3. Mantenha a mudança pequena, documentada e testada (`tests/test_enquadramento_seguro.py` para alterações de enquadramento).
+4. Execute `pytest tests -q`.
 5. Abra um Pull Request para `develop`.
 
-Alterações na branch `main` passam por revisão e validação antes da integração.
+Nunca faça commit de vídeos privados, chaves de API, caminhos pessoais ou dados de clientes. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### Imagens
+## Status, autor e licença
 
-As capturas de tela do programa ficam em [`docs/images/`](docs/images/). Não publique vídeos privados, chaves, caminhos pessoais ou dados de clientes.
-
-### Apresentação e colaboração
-
-Veja o [pacote de apresentação](docs/presentation/) com roteiro, storyboard e textos de divulgação. O projeto aceita Issues, relatos de bugs, testes com mídia autorizada e Pull Requests para `develop`.
-
-Quando disponível, o vídeo de apresentação ficará em `docs/media/`.
-
-### Status
-
-O projeto está em desenvolvimento ativo. A versão atual inclui processamento local, detecção de participantes, enquadramento vertical, retomada por estado, validação de exportação e aceleração FFmpeg/NVENC.
-
-### Autor
-
-Theo Barros — https://github.com/theobarros22
-
-### Licença
-
-GNU Affero General Public License v3.0 (AGPL-3.0). Veja [`LICENSE`](LICENSE). Você pode usar, estudar, modificar e redistribuir, inclusive comercialmente, desde que versões modificadas, inclusive as oferecidas como serviço pela rede, também tenham o código aberto sob a AGPL-3.0.
+- **Versão atual:** `v2.3.2` em desenvolvimento ativo · Projeto irmão: [fast-clipper](https://github.com/theobarros22/fast-clipper)
+- **Autor:** Theo Barros — [github.com/theobarros22](https://github.com/theobarros22) · [vollare.ia.br](https://vollare.ia.br)
+- **Licença:** **GNU Affero General Public License v3.0 (AGPL-3.0)** ([`LICENSE`](LICENSE)).
