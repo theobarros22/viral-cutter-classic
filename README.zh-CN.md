@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
-<img src="docs/assets/branding/viral-cutter-logo.png" alt="Viral Cutter Classic â€” å®˜æ–¹æ ‡å¿—" width="180" />
+<img src="docs/assets/branding/viral-cutter-logo.png" alt="Viral Cutter Classic — 官方标志" width="180" />
 
 # Viral Cutter Classic
 
-[ðŸ‡§ðŸ‡· PortuguÃªs](README.md) Â· [ðŸ‡ºðŸ‡¸ English](README.en.md) Â· **ðŸ‡¨ðŸ‡³ ç®€ä½“ä¸­æ–‡**
+[🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · **🇨🇳 简体中文**
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
@@ -13,83 +13,85 @@
 
 </div>
 
-![Viral Cutter Classic â€” é•¿è§†é¢‘ä¸Žæ’­å®¢ æœ¬åœ°ä¸€é”®åˆ‡ 9:16](docs/assets/showcase/zh/hero-zh.png)
-
-### ðŸŽ¬ é¡¹ç›®åŠ¨æ€æ¼”ç¤º
-
-![åŠ¨æ€æ¼”ç¤º â€” Viral Cutter Classic](docs/assets/showcase/viral-cutter-presentation.gif)
+![Viral Cutter Classic — 长视频与播客 本地一键切 9:16](docs/assets/showcase/zh/hero-zh.png)
 
 ---
 
-**å°†é•¿è§†é¢‘ã€æ’­å®¢ä¸Žè®¿è°ˆå®Œå…¨åœ¨æœ¬åœ°ç”µè„‘ä¸Šè½¬åŒ–ä¸ºé€‚ç”¨äºŽ Shortsã€Reels ä¸Ž TikTok çš„ 9:16 ç«–å±çŸ­è§†é¢‘ã€‚**
+**将长视频、播客与访谈完全在本地电脑上转化为适用于 Shorts、Reels 与 TikTok 的 9:16 竖屏短视频。**
 
-å¸‚é¢ä¸Šå¤§å¤šæ•°åˆ‡ç‰‡å·¥å…·éƒ½æ˜¯ä»˜è´¹äº‘ç«¯ SaaSï¼Œéœ€è¦å°†åŽŸå§‹ç´ æä¸Šä¼ è‡³ç¬¬ä¸‰æ–¹æœåŠ¡å™¨ã€‚**Viral Cutter Classic** åšæŒ 100% æœ¬åœ°è¿è¡Œï¼šç´ ææ°¸ä¸ç¦»å¼€ä½ çš„ç”µè„‘ï¼ŒWhisper è¯­éŸ³è½¬å½•åœ¨æœ¬åœ°ç¡¬ä»¶æ‰§è¡Œï¼Œå¹¶è‡ªåŠ¨è°ƒç”¨ **NVIDIA GPU (NVENC)** ç¡¬ä»¶åŠ é€Ÿï¼ˆåŒæ—¶æä¾›å®‰å…¨çš„ CPU è‡ªåŠ¨å›žé€€ï¼‰ã€‚
+市面上大多数切片工具都是付费云端 SaaS，需要将原始素材上传至第三方服务器。**Viral Cutter Classic** 坚持 100% 本地运行：素材永不离开你的电脑，Whisper 语音转录在本地硬件执行，并自动调用 **NVIDIA GPU (NVENC)** 硬件加速（同时提供安全的 CPU 自动回退）。
 
-> ðŸ“š å»¶ä¼¸æ–‡æ¡£ (PT)ï¼š[LEIA-ME.md](LEIA-ME.md) Â· [å¼€å‘è€…æŒ‡å—](PARA-DESENVOLVEDORES.md) Â· [Viralume Studio](studio/README.md) Â· [FFprobe æµ‹è¯•æŠ¥å‘Š](test_report.md) Â· [æ¼”ç¤ºèµ„æ–™åŒ…](docs/presentation/)
+> 📚 延伸文档 (PT)：[LEIA-ME.md](LEIA-ME.md) · [开发者指南](PARA-DESENVOLVEDORES.md) · [Viralume Studio](studio/README.md) · [FFprobe 测试报告](test_report.md) · [演示资料包](docs/presentation/)
 
 ---
 
-## æ ¸å¿ƒå¼•æ“Žå¦‚ä½•é‡æž„ä½ çš„è§†é¢‘
+## 核心引擎如何重构你的视频
 
-![Viral Cutter Classic â€” æ ¸å¿ƒå¼•æ“Žå¦‚ä½•é‡æž„ä½ çš„è§†é¢‘](docs/assets/showcase/zh/features-zh.png)
+![Viral Cutter Classic — 核心引擎如何重构你的视频](docs/assets/showcase/zh/features-zh.png)
 
-| æ ¸å¿ƒèƒ½åŠ› | æŠ€æœ¯å®žçŽ° | å¯¹åº”æ¨¡å— |
+| 核心能力 | 技术实现 | 对应模块 |
 |---|---|---|
-| **æœ¬åœ°å¯¼å…¥ä¸Ž YouTube ä¸‹è½½** | æ”¯æŒæœ¬åœ°é•¿è§†é¢‘å¯¼å…¥åŠå·²æŽˆæƒ YouTube è§†é¢‘ä¸‹è½½ï¼ˆ`yt-dlp`ï¼‰ã€‚ | `download_video.py` |
-| **æœ¬åœ°è½¬å½•ä¸Žé«˜å…‰è¯†åˆ«** | æœ¬åœ° Whisper / faster-whisper è¯­éŸ³è½¬å½•ï¼Œç»“åˆå†…å®¹åˆ†æžç²¾å‡†å®šä½é«˜å…‰ç‰‡æ®µï¼ˆå¯é€‰æŽ¥å…¥ Claude APIï¼‰ã€‚ | `analise.py` |
-| **å¤šäººç‰©è¯†åˆ«ä¸Žè¿½è¸ª** | åŸºäºŽ MediaPipe äººè„¸æ£€æµ‹ä¸ŽæŒç»­è¿½è¸ªï¼Œå‡†ç¡®åŒºåˆ†å•äººç‰¹å†™ä¸ŽåŒæ¡†åŒäººå¯¹è¯åœºæ™¯ã€‚ | `rostos.py`, `tracking.py` |
-| **å®‰å…¨ 9:16 æž„å›¾ä¸å˜é‡** | **ç»ä¸è£åˆ‡ä¸»ä½“äººç‰©ï¼š** ä¼˜å…ˆåœ¨ FFmpeg `crop` æ»¤é•œä¸­æ‰§è¡Œ EMA å¹³æ»‘äººè„¸è·Ÿéšï¼ŒåŒäººå¯¹è¯è‡ªåŠ¨ä¸Šä¸‹åˆ†å±ï¼Œæ— å®‰å…¨è£åˆ‡æ—¶å›žé€€å®‰å…¨å…¨ç”»å¹…ã€‚ | `enquadramento.py`, `reframe.py` |
-| **æ–­ç‚¹ç»­ä¼ æ£€æŸ¥ç‚¹** | æŒä¹…åŒ–è½¬å½•ã€åˆ†æžã€äººç‰©ã€åˆ‡ç‰‡ä¸Žè¿›åº¦æ—¥å¿—ï¼Œä»»ä½•æ„å¤–ä¸­æ–­åŽå‡å¯æ— ç¼æ¢å¤ã€‚ | `checkpoint.py`, `pipeline.py` |
-| **å­—å¹•ä¸Ž Premiere å·¥ç¨‹** | ç”Ÿæˆç²¾å‡†åŒæ­¥çš„ ASS/SRT å­—å¹•ï¼Œå¹¶å¯¼å‡º Adobe Premiere Pro å…¼å®¹å·¥ç¨‹æ–‡ä»¶ã€‚ | `legendas.py`, `exportar_premiere.py` |
-| **NVENC åŠ é€Ÿä¸Ž FFprobe è´¨æ£€** | NVIDIA NVENC ç¡¬ä»¶ç¼–ç  + å®‰å…¨ `libx264` å›žé€€ï¼Œæ¯ä¸ªå¯¼å‡º MP4 å‡å¼ºåˆ¶é€šè¿‡ `ffprobe` å®Œæ•´æ€§æ ¡éªŒã€‚ | `ffmpeg_utils.py` |
-| **å†…ç½® Viralume Studio** | ä¸“å±žç«–å±å‰ªè¾‘å·¥ä½œå®¤ï¼Œæ”¯æŒ B-roll æ’ç”»è½¨ã€`.cube` LUTã€æ½®æµæŽ’ç‰ˆé¢„è®¾ã€éŸ³æ•ˆä¸Ž `-c copy` æ— æŸå¿«å‰ªã€‚ | `studio/` |
+| **本地导入与 YouTube 下载** | 支持本地长视频导入及已授权 YouTube 视频下载（`yt-dlp`）。 | `download_video.py` |
+| **本地转录与高光识别** | 本地 Whisper / faster-whisper 语音转录，结合内容分析精准定位高光片段（可选接入 Claude API）。 | `analise.py` |
+| **多人物识别与追踪** | 基于 MediaPipe 人脸检测与持续追踪，准确区分单人特写与同框双人对话场景。 | `rostos.py`, `tracking.py` |
+| **安全 9:16 构图不变量** | **绝不裁切主体人物：** 优先在 FFmpeg `crop` 滤镜中执行 EMA 平滑人脸跟随，双人对话自动上下分屏，无安全裁切时回退安全全画幅。 | `enquadramento.py`, `reframe.py` |
+| **断点续传检查点** | 持久化转录、分析、人物、切片与进度日志，任何意外中断后均可无缝恢复。 | `checkpoint.py`, `pipeline.py` |
+| **字幕与 Premiere 工程** | 生成精准同步的 ASS/SRT 字幕，并导出 Adobe Premiere Pro 兼容工程文件。 | `legendas.py`, `exportar_premiere.py` |
+| **NVENC 加速与 FFprobe 质检** | NVIDIA NVENC 硬件编码 + 安全 `libx264` 回退，每个导出 MP4 均强制通过 `ffprobe` 完整性校验。 | `ffmpeg_utils.py` |
+| **内置 Viralume Studio** | 专属竖屏剪辑工作室，支持 B-roll 插画轨、`.cube` LUT、潮流排版预设、音效与 `-c copy` 无损快剪。 | `studio/` |
 
 ---
 
-## æ¨¡å—åŒ–æž¶æž„ä¸Ž 7 é˜¶æ®µå¤„ç†ç®¡çº¿
+## 模块化架构与 7 阶段处理管线
 
-![Viral Cutter Classic â€” æ¨¡å—åŒ–æž¶æž„ä¸Ž 7 é˜¶æ®µå¤„ç†ç®¡çº¿](docs/assets/showcase/zh/architecture-zh.png)
+![Viral Cutter Classic — 模块化架构与 7 阶段处理管线](docs/assets/showcase/zh/architecture-zh.png)
 
-### ðŸ—ºï¸ äº¤äº’å¼ç³»ç»Ÿæž¶æž„å›¾ï¼ˆArchifyï¼‰
+### 🗺️ 交互式系统架构图（Archify）
 
-> ç‚¹å‡»ä¸‹æ–¹æŒ‰é’®åœ¨æµè§ˆå™¨ä¸­åœ¨çº¿æŽ¢ç´¢æ¯ä¸ªæ ¸å¿ƒæ¨¡å—ï¼ˆè‡ªç”±ç¼©æ”¾ã€èŠ‚ç‚¹æœç´¢ã€ç‚¹å‡»æŸ¥çœ‹è¯¦æƒ…å¡ç‰‡ã€äº®æš—åˆ‡æ¢åŠ `.svg` / `.excalidraw` å¯¼å‡ºï¼‰ï¼š
+> 点击下方按钮在浏览器中在线探索每个核心模块（自由缩放、节点搜索、点击查看详情卡片、亮暗切换及 `.svg` / `.excalidraw` 导出）：
 >
-> [![ä½“éªŒäº¤äº’å¼æž¶æž„å›¾](https://img.shields.io/badge/ðŸ—ºï¸_ä½“éªŒäº¤äº’å¼æž¶æž„å›¾-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+> [![体验交互式架构图](https://img.shields.io/badge/🗺️_体验交互式架构图-Archify_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
 
-[![Viral Cutter Classic äº¤äº’å¼æž¶æž„å›¾ (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
+[![Viral Cutter Classic 交互式架构图 (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
 
-**æ ¸å¿ƒæž¶æž„åŽŸåˆ™ï¼š** å‰ç«¯ç•Œé¢ï¼ˆ`interface.py`ï¼‰ä¸åšä»»ä½•ä¸šåŠ¡é€»è¾‘å†³ç­–ã€‚æ‰€æœ‰å¤„ç†çŽ¯èŠ‚å‡å°è£…åœ¨å„è‡ªç‹¬ç«‹çš„ Python æ¨¡å—ä¸­ï¼Œç”± `pipeline.py` ç»Ÿä¸€ç¼–æŽ’å¹¶ç”± `checkpoint.py` å†™å…¥çŠ¶æ€ï¼š
+### 📊 工程质量与自动化测试动态遥测（affectUI）
 
-1. **å¯¼å…¥æˆ–ä¸‹è½½**æºè§†é¢‘ï¼ˆ`download_video.py`ï¼‰ã€‚
-2. **æ£€æµ‹å‚ä¸Žè€…**å¹¶åˆ†ç¦»åŒæ¡†è¯´è¯äººï¼ˆ`rostos.py`ï¼‰ã€‚
-3. **æŒ‡å®šæ ¸å¿ƒå…³æ³¨äººç‰©**ï¼ˆ`interface.py`ï¼‰ã€‚
-4. **æœ¬åœ°è½¬å½•ä¸Žå†…å®¹åˆ†æž**ï¼ˆ`analise.py`ï¼‰ã€‚
-5. **ç”Ÿæˆæ™ºèƒ½åˆ‡ç‰‡**ï¼Œå‰”é™¤é™éŸ³å¹¶ä¼˜åŒ–å¼€åœºé’©å­ï¼ˆ`cortes.py`ï¼‰ã€‚
-6. **æ‰§è¡Œå®‰å…¨ 9:16 æž„å›¾ã€å­—å¹•åˆæˆä¸Ž NVENC / Premiere å¯¼å‡º**ï¼ˆ`enquadramento.py`, `legendas.py`, `ffmpeg_utils.py`, `exportar_premiere.py`ï¼‰ã€‚
-7. **é€šè¿‡ FFprobe è‡ªåŠ¨æ ¡éªŒ**å¹¶äº¤ä»˜æˆç‰‡ï¼ˆ`test_report.md`ï¼‰ã€‚
+> [![体验交互式遥测图](https://img.shields.io/badge/📊_体验交互式遥测图-affectUI_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/telemetry.html)
 
----
+[![实测工程质量遥测 — 171 项测试与 17/17 FFprobe 全通过](docs/assets/showcase/viral-cutter-telemetry.gif)](https://theobarros22.github.io/viral-cutter-classic/interactive/telemetry.html)
 
-## ç»è‡ªåŠ¨åŒ–æµ‹è¯•éªŒè¯çš„å¯é å·¥ç¨‹
+**核心架构原则：** 前端界面（`interface.py`）不做任何业务逻辑决策。所有处理环节均封装在各自独立的 Python 模块中，由 `pipeline.py` 统一编排并由 `checkpoint.py` 写入状态：
 
-![Viral Cutter Classic â€” ç»è‡ªåŠ¨åŒ–æµ‹è¯•éªŒè¯çš„å¯é å·¥ç¨‹](docs/assets/showcase/zh/tests-zh.png)
-
-- **171 é¡¹ Pytest è‡ªåŠ¨åŒ–æµ‹è¯•ç”¨ä¾‹**åˆ†å¸ƒåœ¨ **18 ä¸ªæµ‹è¯•å¥—ä»¶**ä¸­ï¼Œæ¯æ¬¡æŽ¨é€æˆ–æäº¤ PR è‡³ `main` / `develop` å‡åœ¨ Windows CI è‡ªåŠ¨è¿è¡Œã€‚
-- **17 / 17 é¡¹ FFprobe éªŒè¯åœºæ™¯å…¨éƒ¨é€šè¿‡**ï¼ˆ0 ä¸¥é‡æ•…éšœ â€” è¯¦è§ [test_report.md](test_report.md)ï¼‰ï¼šæ¶µç›–æ— éŸ³è½¨ B-rollã€ç¼ºå¤±å¿…éœ€éŸ³è½¨ã€ç©ºæ–‡ä»¶/æŸåæ–‡ä»¶ã€è¶…æ—¶å®¹é”™ã€`libx264` å›žé€€ã€ç‰¹æ•ˆå¤±è´¥æ—¶ä¿ç•™åŽŸç‰‡åŠå•æ¡å¤±è´¥ä¸é˜»æ–­æ•´æ‰¹ä»»åŠ¡ã€‚
-- **å‡ ä½•å®‰å…¨ä¿éšœï¼š** 16:9 ç”»é¢è£ä¸º 9:16 æ—¶ä»…å åŽŸå®½åº¦çš„ 31.7%ï¼Œå¼•æ“Žé€šè¿‡åŸºäºŽçœŸå®žäººè„¸å¸§é‡é”šå®šçš„åŠ¨æ€è½¨è¿¹ï¼ˆ`_ajustar_segmentos_pelos_frames`ï¼‰ç¡®ä¿ä¸»ä½“äººç‰©æ°¸ä¸å‡ºç”»ã€‚
+1. **导入或下载**源视频（`download_video.py`）。
+2. **检测参与者**并分离同框说话人（`rostos.py`）。
+3. **指定核心关注人物**（`interface.py`）。
+4. **本地转录与内容分析**（`analise.py`）。
+5. **生成智能切片**，剔除静音并优化开场钩子（`cortes.py`）。
+6. **执行安全 9:16 构图、字幕合成与 NVENC / Premiere 导出**（`enquadramento.py`, `legendas.py`, `ffmpeg_utils.py`, `exportar_premiere.py`）。
+7. **通过 FFprobe 自动校验**并交付成片（`test_report.md`）。
 
 ---
 
-## çŽ¯å¢ƒè¦æ±‚ã€å®‰è£…ä¸Žæµ‹è¯•
+## 经自动化测试验证的可靠工程
 
-### çŽ¯å¢ƒè¦æ±‚
-- **Windows 10 åŠä»¥ä¸Š**ï¼ˆ64 ä½ï¼‰â€” æ¬¢è¿Žè´¡çŒ® Linux/macOS æ”¯æŒã€‚
-- **Python 3.11**ã€‚
-- å·²å°† **FFmpeg ä¸Ž FFprobe** åŠ å…¥ `PATH`ã€‚
-- *å¯é€‰ï¼š* NVIDIA æ˜¾å¡ï¼ˆå¯ç”¨ NVENC ç¡¬ä»¶åŠ é€Ÿï¼‰ã€‚
-- *å¯é€‰ï¼š* `ANTHROPIC_API_KEY`ï¼ˆå¯ç”¨ Claude è¾…åŠ©é«˜å…‰æŒ‘é€‰ï¼‰ã€‚
+![Viral Cutter Classic — 经自动化测试验证的可靠工程](docs/assets/showcase/zh/tests-zh.png)
 
-### å®‰è£…ä¸Žå¯åŠ¨
+- **171 项 Pytest 自动化测试用例**分布在 **18 个测试套件**中，每次推送或提交 PR 至 `main` / `develop` 均在 Windows CI 自动运行。
+- **17 / 17 项 FFprobe 验证场景全部通过**（0 严重故障 — 详见 [test_report.md](test_report.md)）：涵盖无音轨 B-roll、缺失必需音轨、空文件/损坏文件、超时容错、`libx264` 回退、特效失败时保留原片及单条失败不阻断整批任务。
+- **几何安全保障：** 16:9 画面裁为 9:16 时仅占原宽度的 31.7%，引擎通过基于真实人脸帧重锚定的动态轨迹（`_ajustar_segmentos_pelos_frames`）确保主体人物永不出画。
+
+---
+
+## 环境要求、安装与测试
+
+### 环境要求
+- **Windows 10 及以上**（64 位）— 欢迎贡献 Linux/macOS 支持。
+- **Python 3.11**。
+- 已将 **FFmpeg 与 FFprobe** 加入 `PATH`。
+- *可选：* NVIDIA 显卡（启用 NVENC 硬件加速）。
+- *可选：* `ANTHROPIC_API_KEY`（启用 Claude 辅助高光挑选）。
+
+### 安装与启动
 
 ```powershell
 python -m venv venv311
@@ -98,7 +100,7 @@ pip install -r requirements-lock.txt
 python interface.py
 ```
 
-### è¿è¡Œå®Œæ•´æµ‹è¯•å¥—ä»¶
+### 运行完整测试套件
 
 ```powershell
 .\venv311\Scripts\python.exe -m pytest tests -q
@@ -106,24 +108,24 @@ python interface.py
 
 ---
 
-## ä»“åº“ç›®å½•ç»“æž„
+## 仓库目录结构
 
-| è·¯å¾„ | èŒè´£è¯´æ˜Ž |
+| 路径 | 职责说明 |
 |---|---|
-| `app_desktop.py`, `interface.py`, `gui_app.py` | æœ¬åœ°æ¡Œé¢å¯åŠ¨å™¨ä¸Ž Gradio äº¤äº’ç•Œé¢ã€‚ |
-| `pipeline.py`, `CoreEngine.py`, `checkpoint.py` | 7 é˜¶æ®µç®¡çº¿æ€»æŽ§ã€æ ¸å¿ƒå¼•æ“Žä¸Žæ–­ç‚¹çŠ¶æ€ç®¡ç†ã€‚ |
-| `analise.py`, `cortes.py`, `smart_cut.py` | æœ¬åœ° Whisper è½¬å½•ã€å†…å®¹åˆ†æžä¸Žæ™ºèƒ½åˆ‡åˆ†ã€‚ |
-| `rostos.py`, `tracking.py`, `enquadramento.py`, `reframe.py` | MediaPipe äººè„¸è¯†åˆ«ã€æŒç»­è¿½è¸ªä¸Žå®‰å…¨ 9:16 æž„å›¾ã€‚ |
-| `legendas.py`, `musica.py`, `ffmpeg_utils.py`, `exportar_premiere.py` | ASS/SRT å­—å¹•ã€éŸ³é¢‘ã€FFmpeg/NVENC ç¼–ç ä¸Ž Premiere å¯¼å‡ºã€‚ |
-| `studio/` | **Viralume Studio** â€” æ”¯æŒ B-rollã€`.cube` LUTã€éŸ³æ•ˆä¸Žæ— æŸå¿«å‰ªçš„ç«–å±ç¼–è¾‘å™¨ã€‚ |
-| `tests/` | 18 ä¸ªæµ‹è¯•æ¨¡å—ã€171 é¡¹è‡ªåŠ¨åŒ–æµ‹è¯•ï¼ˆå« FFprobe æ ¡éªŒçŸ©é˜µä¸Žå®‰å…¨æž„å›¾æµ‹è¯•ï¼‰ã€‚ |
-| `docs/` | æŠ€æœ¯æ–‡æ¡£ã€æ£€æŸ¥ç‚¹è®°å½•ã€æ¼”ç¤ºèµ„æ–™ä¸Žè§†è§‰å±•ç¤ºç´ æï¼ˆ`docs/assets/`ï¼‰ã€‚ |
+| `app_desktop.py`, `interface.py`, `gui_app.py` | 本地桌面启动器与 Gradio 交互界面。 |
+| `pipeline.py`, `CoreEngine.py`, `checkpoint.py` | 7 阶段管线总控、核心引擎与断点状态管理。 |
+| `analise.py`, `cortes.py`, `smart_cut.py` | 本地 Whisper 转录、内容分析与智能切分。 |
+| `rostos.py`, `tracking.py`, `enquadramento.py`, `reframe.py` | MediaPipe 人脸识别、持续追踪与安全 9:16 构图。 |
+| `legendas.py`, `musica.py`, `ffmpeg_utils.py`, `exportar_premiere.py` | ASS/SRT 字幕、音频、FFmpeg/NVENC 编码与 Premiere 导出。 |
+| `studio/` | **Viralume Studio** — 支持 B-roll、`.cube` LUT、音效与无损快剪的竖屏编辑器。 |
+| `tests/` | 18 个测试模块、171 项自动化测试（含 FFprobe 校验矩阵与安全构图测试）。 |
+| `docs/` | 技术文档、检查点记录、演示资料与视觉展示素材（`docs/assets/`）。 |
 
 ---
 
-## è´¡çŒ®ã€ä½œè€…ä¸Žå¼€æºåè®®
+## 贡献、作者与开源协议
 
-- æ¬¢è¿Žé€šè¿‡ Issue ä¸Žé¢å‘ `develop` åˆ†æ”¯çš„ Pull Request å‚ä¸Žè´¡çŒ®ï¼ˆä¿®æ”¹æž„å›¾é€»è¾‘éœ€åŒæ­¥æ›´æ–° `tests/test_enquadramento_seguro.py`ï¼‰ã€‚è¯¦è§ [CONTRIBUTING.md](CONTRIBUTING.md)ã€‚
-- **å½“å‰ç‰ˆæœ¬ï¼š** `v2.3.2` Â· å§Šå¦¹é¡¹ç›®ï¼š[fast-clipper](https://github.com/theobarros22/fast-clipper)
-- **ä½œè€…ï¼š** Theo Barros â€” [github.com/theobarros22](https://github.com/theobarros22) Â· [vollare.ia.br](https://vollare.ia.br)
-- **å¼€æºåè®®ï¼š** **GNU Affero General Public License v3.0 (AGPL-3.0)**ï¼ˆ[`LICENSE`](LICENSE)ï¼‰ã€‚
+- 欢迎通过 Issue 与面向 `develop` 分支的 Pull Request 参与贡献（修改构图逻辑需同步更新 `tests/test_enquadramento_seguro.py`）。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **当前版本：** `v2.3.2` · 姊妹项目：[fast-clipper](https://github.com/theobarros22/fast-clipper)
+- **作者：** Theo Barros — [github.com/theobarros22](https://github.com/theobarros22) · [vollare.ia.br](https://vollare.ia.br)
+- **开源协议：** **GNU Affero General Public License v3.0 (AGPL-3.0)**（[`LICENSE`](LICENSE)）。

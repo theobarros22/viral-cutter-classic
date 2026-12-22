@@ -58,6 +58,12 @@ Most clipping tools are paid, cloud-only SaaS products that force you to upload 
 
 [![Viral Cutter Classic Interactive Architecture (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
 
+### 📊 Animated Engineering & QA Telemetry (affectUI)
+
+> [![Open Interactive Telemetry](https://img.shields.io/badge/📊_Open_Interactive_Telemetry-affectUI_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/telemetry.html)
+
+[![Verified Engineering Telemetry — 171 Tests & 17/17 FFprobe PASS](docs/assets/showcase/viral-cutter-telemetry.gif)](https://theobarros22.github.io/viral-cutter-classic/interactive/telemetry.html)
+
 **Core architectural rule:** the UI (`interface.py`) makes zero business decisions. Every stage lives in its own isolated Python module orchestrated by `pipeline.py` with persistent state in `checkpoint.py`:
 
 1. **Import or download** the source video (`download_video.py`).

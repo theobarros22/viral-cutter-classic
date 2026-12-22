@@ -58,6 +58,12 @@ A maioria das ferramentas de corte viral Ã© SaaS pago na nuvem que exige o upl
 
 [![Arquitetura Interativa do Viral Cutter Classic (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/viral-cutter-classic/interactive/architecture.html)
 
+### 📊 Telemetria Animada de Engenharia & Testes (affectUI)
+
+> [![Abrir Telemetria Interativa](https://img.shields.io/badge/📊_Abrir_Telemetria_Interativa-affectUI_Live-FF3B5C?style=for-the-badge)](https://theobarros22.github.io/viral-cutter-classic/interactive/telemetry.html)
+
+[![Telemetria Verificada — 171 Testes & 17/17 FFprobe PASS](docs/assets/showcase/viral-cutter-telemetry.gif)](https://theobarros22.github.io/viral-cutter-classic/interactive/telemetry.html)
+
 **Regra de ouro da arquitetura:** a interface (`interface.py`) nÃ£o decide nada. Todo comportamento vive no mÃ³dulo isolado da sua etapa, orquestrado por `pipeline.py` com estado persistente em `checkpoint.py`:
 
 1. **Importar ou baixar** o vÃ­deo de origem (`download_video.py`).

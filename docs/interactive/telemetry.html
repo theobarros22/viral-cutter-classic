@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Local 9:16 Podcast Clipping — Battle-Tested on Windows CI</title>
+<style>
+:root {
+  --bg: #0A0C12;
+  --tray: #111520;
+  --card: #161B28;
+  --border: rgba(255,255,255,0.09);
+  --text: #F4F6FB;
+  --muted: #8E99B2;
+  --track: rgba(255,255,255,0.06);
+  --hi: rgba(245, 158, 11, 0.10);
+  --accent: #FF3B5C;
+}
+html.light {
+  --bg: #F3F5F9;
+  --tray: #E9EDF5;
+  --card: #FFFFFF;
+  --border: rgba(15,23,42,0.10);
+  --text: #0F172A;
+  --muted: #64748B;
+  --track: rgba(15,23,42,0.07);
+  --hi: rgba(245, 158, 11, 0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 28px;
+  -webkit-font-smoothing: antialiased;
+}
+.tray {
+  width: 1220px; max-width: 100%;
+  background: var(--tray);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+}
+.inner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 28px;
+}
+.hdr {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  margin-bottom: 16px;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+}
+.bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.6px; }
+.sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.ctrls { display: flex; gap: 10px; }
+.cbtn {
+  background: var(--tray); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.cbtn:hover { border-color: var(--accent); }
+.kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+  margin-bottom: 16px;
+}
+.kcard {
+  background: var(--tray); border: 1px solid var(--border); border-radius: 12px; padding: 11px 15px;
+}
+.klbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+.kval-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.kval { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.kdelta {
+  font-size: 11px; font-weight: 800; color: #22C55E;
+  background: rgba(34,197,94,0.14); padding: 2px 7px; border-radius: 999px;
+}
+.rows { display: flex; flex-direction: column; gap: 7px; }
+.wrow {
+  display: grid; grid-template-columns: 300px 1fr 140px; align-items: center; gap: 16px;
+  padding: 8px 14px; border-radius: 11px; border: 1px solid transparent;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.wrow:hover { background: var(--tray); border-color: var(--border); }
+.row-hi { background: var(--hi); border-color: rgba(245,158,11,0.32); }
+.wleft { display: flex; align-items: center; gap: 12px; }
+.sdot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.wname { font-size: 15px; font-weight: 700; }
+.wsub { font-size: 12px; color: var(--muted); font-family: Consolas, monospace; margin-top: 2px; }
+.wtrack {
+  position: relative; height: 14px; border-radius: 999px; background: var(--track); overflow: hidden;
+}
+.wbar {
+  position: absolute; top: 0; bottom: 0; border-radius: 999px;
+  box-shadow: 0 0 16px rgba(47,107,255,0.28);
+}
+.wright { text-align: right; font-variant-numeric: tabular-nums; }
+.wval { font-size: 15px; font-weight: 800; display: block; }
+.wcost { font-size: 12px; color: var(--muted); }
+.ftr {
+  margin-top: 16px; padding: 0 8px; display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--muted); font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wbar { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="tray">
+  <div class="inner">
+    <div class="hdr">
+      <div>
+        <div class="badge"><span class="bdot"></span>VIRAL CUTTER CLASSIC · VERIFIED ENGINEERING & QA TELEMETRY</div>
+        <h1>Local 9:16 Podcast Clipping — Battle-Tested on Windows CI</h1>
+        <div class="sub">Real verified metrics from tests/ & test_report.md · 100% local Whisper + NVENC · AGPL-3.0</div>
+      </div>
+      
+        <div class="ctrls">
+          <button id="btnReplay" class="cbtn">↻ Replay</button>
+          <button id="btnTheme" class="cbtn">◐ Theme</button>
+        </div>
+    </div>
+    <div class="kpis">
+        <div class="kcard" style="opacity:1;transform:translateY(0px);">
+          <div class="klbl">Pytest Cases</div>
+          <div class="kval-row"><span class="kval">171</span><span class="kdelta">18 Test Suites</span></div>
+        </div>
+        <div class="kcard" style="opacity:1;transform:translateY(0px);">
+          <div class="klbl">FFprobe Matrix</div>
+          <div class="kval-row"><span class="kval">17 / 17</span><span class="kdelta">100% PASS</span></div>
+        </div>
+        <div class="kcard" style="opacity:1;transform:translateY(0px);">
+          <div class="klbl">Cloud Upload Cost</div>
+          <div class="kval-row"><span class="kval">$0.00</span><span class="kdelta">100% Local</span></div>
+        </div>
+        <div class="kcard" style="opacity:1;transform:translateY(0px);">
+          <div class="klbl">Cut-Off Clips Allowed</div>
+          <div class="kval-row"><span class="kval">0</span><span class="kdelta">Safe Invariant</span></div>
+        </div></div>
+    <div class="rows">
+            <div class="wrow row-hi" data-idx="0" style="opacity:1;">
+              <div class="wleft">
+                <span class="sdot" style="background:#22C55E;"></span>
+                <div>
+                  <div class="wname">FFprobe Integrity & Resilience Matrix</div>
+                  <div class="wsub">test_ffprobe_validation.py (17 scenarios)</div>
+                </div>
+              </div>
+              <div class="wtrack">
+                <div class="wbar" data-target-w="100.00" style="left:0%;width:100.00%;background:#22C55E;"></div>
+              </div>
+              <div class="wright">
+                <span class="wval">17 / 17 PASS</span>
+                <span class="wcost">0 failures</span>
+              </div>
+            </div>
+            <div class="wrow" data-idx="1" style="opacity:1;">
+              <div class="wleft">
+                <span class="sdot" style="background:#22C55E;"></span>
+                <div>
+                  <div class="wname">Safe 9:16 Framing Invariant</div>
+                  <div class="wsub">test_enquadramento_seguro.py · EMA tracking</div>
+                </div>
+              </div>
+              <div class="wtrack">
+                <div class="wbar" data-target-w="96.00" style="left:0%;width:96.00%;background:#FF3B5C;"></div>
+              </div>
+              <div class="wright">
+                <span class="wval">Verified</span>
+                <span class="wcost">0 cut-offs</span>
+              </div>
+            </div>
+            <div class="wrow" data-idx="2" style="opacity:1;">
+              <div class="wleft">
+                <span class="sdot" style="background:#22C55E;"></span>
+                <div>
+                  <div class="wname">Fast Export NVENC + libx264 Fallback</div>
+                  <div class="wsub">test_fast_export.py · GPU accelerated</div>
+                </div>
+              </div>
+              <div class="wtrack">
+                <div class="wbar" data-target-w="95.00" style="left:0%;width:95.00%;background:#00D2FF;"></div>
+              </div>
+              <div class="wright">
+                <span class="wval">NVENC / CPU</span>
+                <span class="wcost">Auto fallback</span>
+              </div>
+            </div>
+            <div class="wrow" data-idx="3" style="opacity:1;">
+              <div class="wleft">
+                <span class="sdot" style="background:#22C55E;"></span>
+                <div>
+                  <div class="wname">Core Engine & Crash-Safe Checkpoints</div>
+                  <div class="wsub">test_core.py · test_estado_analise.py</div>
+                </div>
+              </div>
+              <div class="wtrack">
+                <div class="wbar" data-target-w="94.00" style="left:0%;width:94.00%;background:#2F6BFF;"></div>
+              </div>
+              <div class="wright">
+                <span class="wval">Resumable</span>
+                <span class="wcost">Stateful JSON</span>
+              </div>
+            </div>
+            <div class="wrow" data-idx="4" style="opacity:1;">
+              <div class="wleft">
+                <span class="sdot" style="background:#22C55E;"></span>
+                <div>
+                  <div class="wname">Multi-Speaker Face Separation</div>
+                  <div class="wsub">test_participantes_distintos.py · MediaPipe</div>
+                </div>
+              </div>
+              <div class="wtrack">
+                <div class="wbar" data-target-w="92.00" style="left:0%;width:92.00%;background:#A78BFA;"></div>
+              </div>
+              <div class="wright">
+                <span class="wval">Solo / Split</span>
+                <span class="wcost">Live tracking</span>
+              </div>
+            </div>
+            <div class="wrow" data-idx="5" style="opacity:1;">
+              <div class="wleft">
+                <span class="sdot" style="background:#22C55E;"></span>
+                <div>
+                  <div class="wname">Viralume Studio & Local Server</div>
+                  <div class="wsub">test_studio.py · test_studio_server.py</div>
+                </div>
+              </div>
+              <div class="wtrack">
+                <div class="wbar" data-target-w="90.00" style="left:0%;width:90.00%;background:#F59E0B;"></div>
+              </div>
+              <div class="wright">
+                <span class="wval">Quick Cut</span>
+                <span class="wcost">-c copy + LUT</span>
+              </div>
+            </div></div>
+  </div>
+  <div class="ftr"><span>viral-cutter-classic · github.com/theobarros22/viral-cutter-classic · v2.3.2 Windows CI</span><span>tabular-nums · affectUI pattern</span></div>
+</div>
+
+        <script>
+        function playAnim() {
+          document.querySelectorAll('.wbar').forEach((el, i) => {
+            const target = el.dataset.targetW + '%';
+            el.style.transition = 'none';
+            el.style.width = '0%';
+            void el.offsetWidth;
+            el.style.transition = 'width 720ms cubic-bezier(0.22, 1, 0.36, 1) ' + (i * 85) + 'ms';
+            el.style.width = target;
+          });
+        }
+        document.getElementById('btnReplay').addEventListener('click', playAnim);
+        document.getElementById('btnTheme').addEventListener('click', () => {
+          document.documentElement.classList.toggle('light');
+        });
+        window.addEventListener('load', () => setTimeout(playAnim, 80));
+        </script>
+</body>
+</html>
