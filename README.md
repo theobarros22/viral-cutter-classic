@@ -13,6 +13,8 @@
 
 </div>
 
+> **Maintained by Thione Barros since Oct 2026.** 117 commits, release v2.3.2, docs in Portuguese, English and Chinese. Issues get a reply in about a week. Contributions welcome — see CONTRIBUTING.md.
+
 ![Viral Cutter Classic â€” De Podcasts Longos a Clipes 9:16 Locais](docs/assets/showcase/pt/hero-pt.png)
 
 ### ðŸŽ¬ ApresentaÃ§Ã£o Animada do Projeto
